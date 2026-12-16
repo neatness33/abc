@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>ABC IPTV Receiver (test)</title>
+<!--
+  Test alicisi. Iki yol:
+  1) Standart LOAD (mp4/m3u8): CAF'in kendi oynaticisi (<cast-media-player>).
+  2) Ozel mesaj urn:x-cast:com.abciptv.test {type:"play", url, live:true}:
+     ham MPEG-TS canli yayini mpegts.js ile kendi <video> etiketimizde oynatir
+     (web surumundeki HtmlVideoPlayer.ts ayarlari).
+  Ekranin ustundeki log satirlari TV'de ne oldugunu gormek icin.
+-->
+<script src="https://www.gstatic.com/cast/sdk/libs/caf_receiver/v3/cast_receiver_framework.js"></script>
+<script src="mpegts.js"></script>
+<style>
+  html, body { margin:0; background:#000; color:#fff; font:22px sans-serif; width:100%; height:100%; overflow:hidden; }
+  #v { position:absolute; inset:0; width:100%; height:100%; background:#000; display:none; }
+  cast-media-player { position:absolute; inset:0; }
+  #log { position:absolute; left:20px; top:20px; right:20px; z-index:10; text-shadow:0 0 4px #000; white-space:pre-wrap; }
+</style>
+</head>
+<body>
+<cast-media-player></cast-media-player>
+<video id="v" autoplay playsinline></video>
+<div id="log">ABC IPTV test alicisi yuklendi\n</div>
+<script>
+  var logEl = document.getElementById('log');
+  var lines = [];
+  function log(s) {
+    var t = new Date().toTimeString().slice(0, 8);
+    lines.push(t + '  ' + s);
+    if (lines.length > 14) lines.shift();
+    logEl.textContent = lines.join('\n');
+    try { console.log(s); } catch (e) {}
+  }
+  log('sayfa acildi; mpegts destek: ' + (window.mpegts && mpegts.isSupported()));
+  log('UA: ' + navigator.userAgent);
+
+  var NS = 'urn:x-cast:com.abciptv.test';
+  var ctx = cast.framework.CastReceiverContext.getInstance();
+  var video = document.getElementById('v');
+  var ts = null;
+
+  function stopTs() {
+    if (ts) { try { ts.unload(); ts.detachMediaElement(); ts.destroy(); } catch (e) {} ts = null; }
+    video.removeAttribute('src'); video.load(); video.style.display = 'none';
+  }
+
+  ['playing', 'waiting', 'error', 'loadedmetadata', 'stalled'].forEach(function (ev) {
+    video.addEventListener(ev, function () {
+      var extra = ev === 'error' && video.error ? (' kod=' + video.error.code + ' ' + (video.error.message || '')) : '';
+      if (ev === 'loadedmetadata') extra = ' ' + video.videoWidth + 'x' + video.videoHeight;
+      log('video: ' + ev + extra);
+    });
+  });
+
+  function playTs(url, live) {
+    stopTs();
+    video.style.display = 'block';
+    if (!mpegts.isSupported()) { log('HATA: mpegts.js desteklenmiyor (MSE yok)'); return; }
+    ts = mpegts.createPlayer({ type: 'mpegts', isLive: live !== false, url: url }, {
+      enableWorker: true, enableStashBuffer: true, stashInitialSize: 1024 * 1024,
+      autoCleanupSourceBuffer: true, autoCleanupMaxBackwardDuration: 30,
+      autoCleanupMinBackwardDuration: 10, liveBufferLatencyChasing: false
+    });
+    ts.on(mpegts.Events.ERROR, function (type, detail, info) {
+      log('mpegts HATA: ' + type + ' / ' + detail + ' ' + (info && (info.msg || info.code) || ''));
+    });
+    ts.on(mpegts.Events.MEDIA_INFO, function (mi) {
+      log('medya: ' + (mi.videoCodec || '?') + ' / ' + (mi.audioCodec || '?') + ' ' + (mi.width || '') + 'x' + (mi.height || ''));
+    });
+    ts.attachMediaElement(video);
+    ts.load();
+    var p = video.play();
+    if (p && p.catch) p.catch(function (e) { log('play() reddedildi: ' + e); });
+    log('mpegts ile aciliyor (adres gizli)');
+  }
+
+  ctx.addCustomMessageListener(NS, function (ev) {
+    var d = ev.data || {};
+    if (d.type === 'play' && d.url) playTs(d.url, d.live);
+    else if (d.type === 'stop') { stopTs(); log('durduruldu'); }
+    else if (d.type === 'native' && d.url) {
+      stopTs(); video.style.display = 'block'; video.src = d.url; video.play();
+      log('native <video> ile aciliyor');
+    }
+    ctx.sendCustomMessage(NS, ev.senderId, { ok: true, got: d.type });
+  });
+
+  var pm = ctx.getPlayerManager();
+  pm.addEventListener(cast.framework.events.EventType.ERROR, function (e) {
+    log('CAF oynatici HATA: ' + (e.detailedErrorCode || '') + ' ' + (e.reason || ''));
+  });
+  pm.addEventListener(cast.framework.events.EventType.PLAYER_LOAD_COMPLETE, function () {
+    log('CAF oynatici: yuklendi');
+  });
+  pm.setMessageInterceptor(cast.framework.messages.MessageType.LOAD, function (req) {
+    stopTs();
+    log('LOAD geldi: ' + (req.media && req.media.contentType));
+    return req;
+  });
+
+  var opts = new cast.framework.CastReceiverOptions();
+  opts.disableIdleTimeout = true;
+  opts.customNamespaces = {};
+  opts.customNamespaces[NS] = cast.framework.system.MessageType.JSON;
+  ctx.start(opts);
+  log('alici basladi, komut bekleniyor');
+</script>
+</body>
+</html>
