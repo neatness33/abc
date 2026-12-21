@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-W8WL1511GT"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-W8WL1511GT');
+  </script>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Delete Account - ABC IPTV Player</title>
+  <meta name="description" content="Request deletion of your ABC IPTV Player account and associated data.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://abciptvplayer.com/delete-account.html">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .delete-page { max-width: 640px; }
+    .delete-page .lead { margin-bottom: 2rem; }
+    .delete-success {
+      display: none;
+      text-align: center;
+      padding: 1.5rem 0.5rem;
+    }
+    .delete-success.show { display: block; }
+    .delete-success .check {
+      display: grid;
+      place-items: center;
+      width: 56px;
+      height: 56px;
+      margin: 0 auto 1rem;
+      border-radius: 50%;
+      background: rgba(61, 220, 132, 0.14);
+      color: var(--android);
+      font-size: 1.6rem;
+      font-weight: 700;
+    }
+    .delete-success h2 { margin: 0 0 0.5rem; }
+    .delete-success p { margin: 0; }
+    .delete-info { margin-top: 2rem; }
+    .delete-info h2 { margin-top: 0; }
+  </style>
+</head>
+<body data-i18n-title="del.metaTitle" data-i18n-desc="del.metaDesc">
+  <header class="header">
+    <div class="container header-inner">
+      <a href="/" class="logo" aria-label="ABC IPTV Player Home">
+        <span class="logo-mark">ABC</span>
+        <span class="logo-text">IPTV Player</span>
+      </a>
+      <div class="header-actions">
+        <nav class="nav" id="nav">
+          <a href="/#features" data-i18n="nav.features">Features</a>
+          <a href="/#download" data-i18n="nav.download">Download</a>
+          <a href="https://activation.abciptvplayer.com/" data-i18n="nav.activation">Activation Code</a>
+          <a href="/#contact" data-i18n="nav.contact">Contact</a>
+        </nav>
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button type="button" class="lang-btn is-active" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" class="lang-btn" data-lang="tr" aria-pressed="false">TR</button>
+        </div>
+        <button class="menu-btn" id="menuBtn" data-i18n-aria="nav.menu" aria-label="Open menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page">
+    <div class="container delete-page">
+      <h1 data-del="title">Delete Account</h1>
+      <p class="lead" data-del="lead">To delete your ABC IPTV Player account and its associated data, enter your username or support code below and submit the request.</p>
+
+      <div class="activation-form-wrap">
+        <form class="activation-form" id="deleteForm" novalidate>
+          <div class="field">
+            <label for="account" data-del="label">Enter your Username or Support Code</label>
+            <input type="text" id="account" name="account" required autocomplete="username"
+                   data-del-placeholder="placeholder" placeholder="Username or Support Code">
+          </div>
+          <button type="submit" class="btn btn-primary form-submit" data-del="submit">Submit Request</button>
+          <p class="form-note" id="formNote" role="alert" aria-live="polite"></p>
+        </form>
+
+        <div class="delete-success" id="deleteSuccess" role="status" aria-live="polite">
+          <div class="check" aria-hidden="true">✓</div>
+          <h2 data-del="successTitle">Your request has been received</h2>
+          <p data-del="successText">Your account and associated data will be deleted. Thank you.</p>
+        </div>
+      </div>
+
+      <section class="delete-info">
+        <h2 data-del="infoTitle">What gets deleted?</h2>
+        <p data-del="infoText">Your account information and the playlist / membership details linked to it will be permanently deleted. This action cannot be undone.</p>
+        <p><span data-del="contactText">Questions? Contact us at</span> <a href="mailto:support@abciptvplayer.com">support@abciptvplayer.com</a></p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="logo-mark">ABC</span>
+        <span>IPTV Player</span>
+      </div>
+      <nav class="footer-nav">
+        <a href="/#download" data-i18n="nav.download">Download</a>
+        <a href="/#features" data-i18n="nav.features">Features</a>
+        <a href="https://activation.abciptvplayer.com/" data-i18n="nav.activation">Activation Code</a>
+        <a href="/#contact" data-i18n="nav.contact">Contact</a>
+        <a href="privacy.html" data-i18n="nav.privacy">Privacy Policy</a>
+        <a href="delete-account.html" data-del="title">Delete Account</a>
+      </nav>
+      <p class="copyright" data-i18n="footer.copy">© 2026 ABC IPTV Player. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script>
+    // Page-specific texts (the site's i18n.js fires "abc:lang" whenever the language changes)
+    (function () {
+      var texts = {
+        en: {
+          metaTitle: 'Delete Account - ABC IPTV Player',
+          title: 'Delete Account',
+          lead: 'To delete your ABC IPTV Player account and its associated data, enter your username or support code below and submit the request.',
+          label: 'Enter your Username or Support Code',
+          placeholder: 'Username or Support Code',
+          submit: 'Submit Request',
+          required: 'This field is required.',
+          successTitle: 'Your request has been received',
+          successText: 'Your account and associated data will be deleted. Thank you.',
+          infoTitle: 'What gets deleted?',
+          infoText: 'Your account information and the playlist / membership details linked to it will be permanently deleted. This action cannot be undone.',
+          contactText: 'Questions? Contact us at'
+        },
+        tr: {
+          metaTitle: 'Hesap Silme - ABC IPTV Player',
+          title: 'Hesap Silme',
+          lead: 'ABC IPTV Player hesabınızı ve ilişkili verilerinizi silmek için aşağıya kullanıcı adınızı veya support code\'unuzu girip talebinizi gönderin.',
+          label: 'Username ya da Support Code giriniz',
+          placeholder: 'Username ya da Support Code',
+          submit: 'Kaydet',
+          required: 'Bu alan zorunludur.',
+          successTitle: 'Talebiniz alındı',
+          successText: 'Hesabınız ve ilişkili verileriniz silinecektir. Teşekkür ederiz.',
+          infoTitle: 'Neler silinir?',
+          infoText: 'Hesap bilgileriniz ve hesabınıza bağlı playlist / üyelik bilgileri kalıcı olarak silinir. Bu işlem geri alınamaz.',
+          contactText: 'Sorularınız için:'
+        }
+      };
+      var current = 'en';
+
+      function applyTexts(lang) {
+        current = texts[lang] ? lang : 'en';
+        var pack = texts[current];
+        document.querySelectorAll('[data-del]').forEach(function (el) {
+          el.textContent = pack[el.getAttribute('data-del')];
+        });
+        document.querySelectorAll('[data-del-placeholder]').forEach(function (el) {
+          el.setAttribute('placeholder', pack[el.getAttribute('data-del-placeholder')]);
+        });
+        document.title = pack.metaTitle;
+        var note = document.getElementById('formNote');
+        if (note && note.classList.contains('error')) note.textContent = pack.required;
+      }
+
+      document.addEventListener('abc:lang', function (e) { applyTexts(e.detail.lang); });
+
+      document.addEventListener('DOMContentLoaded', function () {
+        var form = document.getElementById('deleteForm');
+        var input = document.getElementById('account');
+        var note = document.getElementById('formNote');
+        var success = document.getElementById('deleteSuccess');
+
+        input.addEventListener('input', function () {
+          note.textContent = '';
+          note.classList.remove('error');
+        });
+
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          if (!input.value.trim()) {
+            note.textContent = texts[current].required;
+            note.classList.add('error');
+            input.focus();
+            return;
+          }
+          // No backend: the request is not stored anywhere.
+          form.style.display = 'none';
+          success.classList.add('show');
+        });
+      });
+    })();
+  </script>
+  <script src="i18n.js"></script>
+  <script src="script.js"></script>
+
+  <!--Start of Tawk.to Script-->
+  <script type="text/javascript">
+  var Tawk_API=Tawk_API||{}, Tawk_LoadStart=new Date();
+  (function(){
+  var s1=document.createElement("script"),s0=document.getElementsByTagName("script")[0];
+  s1.async=true;
+  s1.src='https://embed.tawk.to/69734c2483e558197e0ea30a/1jfl62saf';
+  s1.charset='UTF-8';
+  s1.setAttribute('crossorigin','*');
+  s0.parentNode.insertBefore(s1,s0);
+  })();
+  </script>
+  <!--End of Tawk.to Script-->
+</body>
+</html>
