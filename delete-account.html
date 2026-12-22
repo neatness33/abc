@@ -42,6 +42,14 @@
     .delete-success h2 { margin: 0 0 0.5rem; }
     .delete-success p { margin: 0; }
     .delete-info { margin-top: 2rem; }
+    .support-shot {
+      display: block;
+      width: 100%;
+      max-width: 320px;
+      height: auto;
+      margin: 0.75rem auto 1.25rem;
+      border-radius: 12px;
+    }
     .delete-info h2 { margin-top: 0; }
   </style>
 </head>
@@ -82,7 +90,8 @@
             <input type="text" id="account" name="account" required autocomplete="username"
                    data-del-placeholder="placeholder" placeholder="Username or Support Code">
           </div>
-          <p class="form-note" data-del="hint">You can find your support code on the Profile screen in the app (for example K7QM-4XRT).</p>
+          <p class="form-note" data-del="hint">You can find your username and support code in the app on the Profile screen, opened from the gear icon in the top-right corner.</p>
+          <img class="support-shot" src="support-code.png" width="654" height="728" loading="lazy" alt="Profile screen: user name and support code" data-del-alt="shotAlt">
           <button type="submit" class="btn btn-primary form-submit" data-del="submit">Submit Request</button>
           <p class="form-note" id="formNote" role="alert" aria-live="polite"></p>
         </form>
@@ -145,7 +154,8 @@
           notFound: 'No account was found with this username or support code. Please check it and try again.',
           tooMany: 'Too many attempts. Please wait a few minutes and try again.',
           already: 'A deletion request for this account has already been received. Your data will be deleted within 24 hours.',
-          hint: 'You can find your support code on the Profile screen in the app (for example K7QM-4XRT).',
+          hint: 'You can find your username and support code in the app on the Profile screen, opened from the gear icon in the top-right corner.',
+          shotAlt: 'Profile screen: user name and support code',
           infoTitle: 'What gets deleted?',
           infoText: 'Your request is processed within 24 hours. The following data is permanently deleted from our servers:',
           del1: 'Your app account (device token, device name, app version, support code)',
@@ -169,7 +179,8 @@
           notFound: 'Bu kullanıcı adı veya destek koduyla bir hesap bulunamadı. Lütfen kontrol edip tekrar deneyin.',
           tooMany: 'Çok fazla deneme yapıldı. Lütfen birkaç dakika bekleyip tekrar deneyin.',
           already: 'Bu hesap için silme talebiniz zaten alındı. Verileriniz 24 saat içinde silinecektir.',
-          hint: 'Destek kodunuzu uygulamada Profil ekranında bulabilirsiniz (örneğin K7QM-4XRT).',
+          hint: 'Kullanıcı adınızı ve destek kodunuzu uygulamada sağ üst köşedeki çark simgesinden açılan Profil ekranında bulabilirsiniz.',
+          shotAlt: 'Profil ekranı: kullanıcı adı ve destek kodu',
           infoTitle: 'Neler silinir?',
           infoText: 'Talebiniz 24 saat içinde işlenir. Aşağıdaki veriler sunucularımızdan kalıcı olarak silinir:',
           del1: 'Uygulama hesabınız (cihaz anahtarı, cihaz adı, uygulama sürümü, destek kodu)',
@@ -187,6 +198,9 @@
         var pack = texts[current];
         document.querySelectorAll('[data-del]').forEach(function (el) {
           el.textContent = pack[el.getAttribute('data-del')];
+        });
+        document.querySelectorAll('[data-del-alt]').forEach(function (el) {
+          el.setAttribute('alt', pack[el.getAttribute('data-del-alt')]);
         });
         document.querySelectorAll('[data-del-placeholder]').forEach(function (el) {
           el.setAttribute('placeholder', pack[el.getAttribute('data-del-placeholder')]);
