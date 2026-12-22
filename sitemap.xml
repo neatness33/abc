@@ -14,8 +14,14 @@
   </url>
   <url>
     <loc>https://abciptvplayer.com/privacy.html</loc>
-    <lastmod>2026-07-31</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://abciptvplayer.com/delete-account.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
   </url>
 </urlset>

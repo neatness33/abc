@@ -82,6 +82,7 @@
             <input type="text" id="account" name="account" required autocomplete="username"
                    data-del-placeholder="placeholder" placeholder="Username or Support Code">
           </div>
+          <p class="form-note" data-del="hint">You can find your support code on the Profile screen in the app (for example K7QM-4XRT).</p>
           <button type="submit" class="btn btn-primary form-submit" data-del="submit">Submit Request</button>
           <p class="form-note" id="formNote" role="alert" aria-live="polite"></p>
         </form>
@@ -95,7 +96,14 @@
 
       <section class="delete-info">
         <h2 data-del="infoTitle">What gets deleted?</h2>
-        <p data-del="infoText">Your account information and the playlist / membership details linked to it will be permanently deleted. This action cannot be undone.</p>
+        <p data-del="infoText">Your request is processed within 24 hours. The following data is permanently deleted from our servers:</p>
+        <ul>
+          <li data-del="del1">Your app account (device token, device name, app version, support code)</li>
+          <li data-del="del2">Your playlists and IPTV login details (M3U / MAC)</li>
+          <li data-del="del3">Recently watched list and playback positions</li>
+          <li data-del="del4">Error logs linked to your account</li>
+        </ul>
+        <p data-del="keepText">Crash reports are not linked to your name and are deleted automatically after 90 days. This action cannot be undone. Content provided by your IPTV provider is not stored by us and is not affected.</p>
         <p><span data-del="contactText">Questions? Contact us at</span> <a href="mailto:support@abciptvplayer.com">support@abciptvplayer.com</a></p>
       </section>
     </div>
@@ -132,23 +140,43 @@
           submit: 'Submit Request',
           required: 'This field is required.',
           successTitle: 'Your request has been received',
-          successText: 'Your account and associated data will be deleted. Thank you.',
+          successText: 'Your account and associated data will be deleted within 24 hours. Thank you.',
+          sendError: 'The request could not be sent. Please try again or contact us by email.',
+          notFound: 'No account was found with this username or support code. Please check it and try again.',
+          tooMany: 'Too many attempts. Please wait a few minutes and try again.',
+          already: 'A deletion request for this account has already been received. Your data will be deleted within 24 hours.',
+          hint: 'You can find your support code on the Profile screen in the app (for example K7QM-4XRT).',
           infoTitle: 'What gets deleted?',
-          infoText: 'Your account information and the playlist / membership details linked to it will be permanently deleted. This action cannot be undone.',
+          infoText: 'Your request is processed within 24 hours. The following data is permanently deleted from our servers:',
+          del1: 'Your app account (device token, device name, app version, support code)',
+          del2: 'Your playlists and IPTV login details (M3U / MAC)',
+          del3: 'Recently watched list and playback positions',
+          del4: 'Error logs linked to your account',
+          keepText: 'Crash reports are not linked to your name and are deleted automatically after 90 days. This action cannot be undone. Content provided by your IPTV provider is not stored by us and is not affected.',
           contactText: 'Questions? Contact us at'
         },
         tr: {
           metaTitle: 'Hesap Silme - ABC IPTV Player',
           title: 'Hesap Silme',
-          lead: 'ABC IPTV Player hesabınızı ve ilişkili verilerinizi silmek için aşağıya kullanıcı adınızı veya support code\'unuzu girip talebinizi gönderin.',
-          label: 'Username ya da Support Code giriniz',
-          placeholder: 'Username ya da Support Code',
-          submit: 'Kaydet',
+          lead: 'ABC IPTV Player hesabınızı ve ilişkili verilerinizi silmek için aşağıya kullanıcı adınızı veya destek kodunuzu girip talebinizi gönderin.',
+          label: 'Kullanıcı adınızı veya destek kodunuzu girin',
+          placeholder: 'Kullanıcı adı veya destek kodu',
+          submit: 'Talebi Gönder',
           required: 'Bu alan zorunludur.',
           successTitle: 'Talebiniz alındı',
-          successText: 'Hesabınız ve ilişkili verileriniz silinecektir. Teşekkür ederiz.',
+          successText: 'Hesabınız ve ilişkili verileriniz 24 saat içinde silinecektir. Teşekkür ederiz.',
+          sendError: 'Talep gönderilemedi. Lütfen tekrar deneyin veya bize e-posta ile ulaşın.',
+          notFound: 'Bu kullanıcı adı veya destek koduyla bir hesap bulunamadı. Lütfen kontrol edip tekrar deneyin.',
+          tooMany: 'Çok fazla deneme yapıldı. Lütfen birkaç dakika bekleyip tekrar deneyin.',
+          already: 'Bu hesap için silme talebiniz zaten alındı. Verileriniz 24 saat içinde silinecektir.',
+          hint: 'Destek kodunuzu uygulamada Profil ekranında bulabilirsiniz (örneğin K7QM-4XRT).',
           infoTitle: 'Neler silinir?',
-          infoText: 'Hesap bilgileriniz ve hesabınıza bağlı playlist / üyelik bilgileri kalıcı olarak silinir. Bu işlem geri alınamaz.',
+          infoText: 'Talebiniz 24 saat içinde işlenir. Aşağıdaki veriler sunucularımızdan kalıcı olarak silinir:',
+          del1: 'Uygulama hesabınız (cihaz anahtarı, cihaz adı, uygulama sürümü, destek kodu)',
+          del2: 'Playlistleriniz ve IPTV giriş bilgileriniz (M3U / MAC)',
+          del3: 'Son izlenenler listesi ve kaldığınız yerler',
+          del4: 'Hesabınıza bağlı hata kayıtları',
+          keepText: 'Kilitlenme raporları adınızla ilişkili değildir ve 90 gün sonra otomatik silinir. Bu işlem geri alınamaz. IPTV sağlayıcınızın sunduğu içerik bizde saklanmaz ve bu işlemden etkilenmez.',
           contactText: 'Sorularınız için:'
         }
       };
@@ -165,7 +193,7 @@
         });
         document.title = pack.metaTitle;
         var note = document.getElementById('formNote');
-        if (note && note.classList.contains('error')) note.textContent = pack.required;
+        if (note && note.classList.contains('error')) note.textContent = pack[note.getAttribute('data-msg') || 'required'];
       }
 
       document.addEventListener('abc:lang', function (e) { applyTexts(e.detail.lang); });
@@ -176,6 +204,12 @@
         var note = document.getElementById('formNote');
         var success = document.getElementById('deleteSuccess');
 
+        function showError(key) {
+          note.setAttribute('data-msg', key);
+          note.textContent = texts[current][key];
+          note.classList.add('error');
+        }
+
         input.addEventListener('input', function () {
           note.textContent = '';
           note.classList.remove('error');
@@ -184,14 +218,30 @@
         form.addEventListener('submit', function (e) {
           e.preventDefault();
           if (!input.value.trim()) {
-            note.textContent = texts[current].required;
-            note.classList.add('error');
+            showError('required');
             input.focus();
             return;
           }
-          // No backend: the request is not stored anywhere.
-          form.style.display = 'none';
-          success.classList.add('show');
+          // Talep API'de delete_requests tablosuna kaydedilir (hemen silinmez).
+          // Hesap bulunamazsa API 404, bekleyen talep varsa 409, cok deneme olursa 429 doner.
+          var button = form.querySelector('button[type="submit"]');
+          button.disabled = true;
+          fetch('https://api.abciptvplayer.com/api/deleteRequest', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+            body: JSON.stringify({ account: input.value.trim(), lang: current })
+          }).then(function (r) {
+            if (r.status === 404) return showError('notFound');
+            if (r.status === 409) return showError('already');
+            if (r.status === 429) return showError('tooMany');
+            if (!r.ok) throw new Error(String(r.status));
+            form.style.display = 'none';
+            success.classList.add('show');
+          }).catch(function () {
+            showError('sendError');
+          }).then(function () {
+            button.disabled = false;
+          });
         });
       });
     })();
