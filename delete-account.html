@@ -20,7 +20,7 @@
   <link rel="stylesheet" href="styles.css">
   <style>
     .delete-page { max-width: 640px; }
-    .delete-page .lead { margin-bottom: 2rem; }
+    .delete-page .lead { margin-bottom: 1rem; }
     .delete-success {
       display: none;
       text-align: center;
@@ -83,6 +83,9 @@
       <h1 data-del="title">Delete Account</h1>
       <p class="lead" data-del="lead">To delete your ABC IPTV Player account and its associated data, enter your username or support code below and submit the request.</p>
 
+      <p class="form-note" data-del="hint">You can find your username and support code in the app on the Profile screen, opened from the gear icon in the top-right corner.</p>
+      <img class="support-shot" src="support-code.png" width="654" height="728" alt="Profile screen: user name and support code" data-del-alt="shotAlt">
+
       <div class="activation-form-wrap">
         <form class="activation-form" id="deleteForm" novalidate>
           <div class="field">
@@ -90,8 +93,6 @@
             <input type="text" id="account" name="account" required autocomplete="username"
                    data-del-placeholder="placeholder" placeholder="Username or Support Code">
           </div>
-          <p class="form-note" data-del="hint">You can find your username and support code in the app on the Profile screen, opened from the gear icon in the top-right corner.</p>
-          <img class="support-shot" src="support-code.png" width="654" height="728" loading="lazy" alt="Profile screen: user name and support code" data-del-alt="shotAlt">
           <button type="submit" class="btn btn-primary form-submit" data-del="submit">Submit Request</button>
           <p class="form-note" id="formNote" role="alert" aria-live="polite"></p>
         </form>
